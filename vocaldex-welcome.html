@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome — Vocaldex Founding Partner</title>
+<style>
+@font-face {
+  font-family: 'Anton';
+  src: url('https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('https://raw.githubusercontent.com/google/fonts/main/ofl/bebasneue/BebasNeue-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Mono';
+  src: url('https://raw.githubusercontent.com/google/fonts/main/ofl/dmmono/DMMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Mono';
+  src: url('https://raw.githubusercontent.com/google/fonts/main/ofl/dmmono/DMMono-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/DMSans%5Bopsz%2Cwght%5D.ttf') format('truetype');
+  font-weight: 300 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #0a0a0a;
+  --yellow: #F5C842;
+  --white: #ffffff;
+  --gray: #6b6b64;
+  --line: rgba(255,255,255,0.12);
+  --line-dark: rgba(10,10,10,0.12);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Top bar ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 6vw;
+  border-bottom: 1px solid var(--line);
+}
+.wordmark {
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+.wordmark span { color: var(--yellow); }
+.status-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--yellow);
+  border: 1px solid var(--yellow);
+  padding: 6px 14px;
+  border-radius: 100px;
+}
+
+/* ── Progress rail ── */
+.progress-rail {
+  display: flex;
+  padding: 0 6vw;
+  gap: 6px;
+  margin: 28px 0 0;
+}
+.rail-seg {
+  height: 2px;
+  flex: 1;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.rail-seg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--yellow);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+.rail-seg.done::after, .rail-seg.active::after { transform: translateX(0); }
+
+.step-meta {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 6vw 0;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+}
+
+/* ── Main stage ── */
+.stage {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 64px 6vw 120px;
+}
+
+.step-panel { display: none; }
+.step-panel.active { display: block; animation: rise 0.5s ease; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.step-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--yellow);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.step-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  margin-bottom: 12px;
+}
+.step-title em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--yellow);
+}
+
+.step-sub {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.7);
+  max-width: 46ch;
+  margin-bottom: 44px;
+}
+
+.field { margin-bottom: 30px; }
+.field label {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 10px;
+}
+.field .hint {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 6px;
+}
+
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 17px;
+  padding: 10px 2px;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+input[type="text"]:focus, input[type="email"]:focus, select:focus, textarea:focus {
+  border-color: var(--yellow);
+}
+textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23F5C842' d='M5 7l5 6 5-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 2px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+select option { background: var(--black); color: var(--white); }
+::placeholder { color: rgba(255,255,255,0.28); }
+
+/* ── Choice cards (for role select) ── */
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.choice-card {
+  border: 1px solid var(--line);
+  padding: 16px 14px;
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.choice-card:hover { border-color: rgba(245,200,66,0.5); }
+.choice-card.selected { border-color: var(--yellow); background: rgba(245,200,66,0.08); color: var(--yellow); }
+
+.choice-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice-row .choice-card { flex: 1 1 auto; text-align: center; }
+
+/* ── Nav buttons ── */
+.step-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 48px;
+}
+.btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 15px 32px;
+  border: 1px solid var(--white);
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-primary {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--black);
+  font-weight: 500;
+}
+.btn-primary:hover { background: transparent; color: var(--yellow); }
+.btn-ghost {
+  border-color: transparent;
+  color: rgba(255,255,255,0.5);
+  padding-left: 0;
+}
+.btn-ghost:hover { color: var(--white); }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ── Agreement step ── */
+.agree-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.checkbox {
+  width: 18px; height: 18px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+  margin-top: 2px;
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+.checkbox.checked { border-color: var(--yellow); background: var(--yellow); }
+.checkbox.checked::after {
+  content: '';
+  position: absolute;
+  left: 5px; top: 1px;
+  width: 5px; height: 9px;
+  border: solid var(--black);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.agree-row p { font-size: 14px; line-height: 1.55; color: rgba(255,255,255,0.75); }
+.agree-row p a { color: var(--yellow); text-decoration: none; border-bottom: 1px solid rgba(245,200,66,0.4); }
+
+/* ── Success ── */
+.success-panel { display: none; text-align: center; padding: 100px 6vw; max-width: 560px; margin: 0 auto; }
+.success-panel.active { display: block; animation: rise 0.6s ease; }
+.success-mark {
+  width: 64px; height: 64px;
+  margin: 0 auto 32px;
+  border: 1px solid var(--yellow);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  color: var(--yellow);
+}
+.success-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(38px, 6vw, 58px);
+  line-height: 1.02;
+  margin-bottom: 20px;
+}
+.success-title em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--yellow);
+}
+.success-body { font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.7); margin-bottom: 40px; }
+.next-steps {
+  text-align: left;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 0;
+  margin-bottom: 36px;
+}
+.next-item {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+}
+.next-num {
+  font-family: 'DM Mono', monospace;
+  color: var(--yellow);
+  font-size: 13px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+.next-text { font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.85); }
+.next-text strong { color: var(--white); }
+
+@media (max-width: 640px) {
+  .choice-grid { grid-template-columns: 1fr; }
+  .stage { padding: 44px 6vw 100px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wordmark">VOCAL<span>DEX</span></div>
+  <div class="status-pill">Founding Partner</div>
+</div>
+
+<div class="progress-rail" id="progressRail"></div>
+<div class="step-meta">
+  <span id="stepLabel">Step 1 of 4</span>
+  <span id="stepName">Identity &amp; Practice</span>
+</div>
+
+<form name="vocaldex-intake" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="intakeForm">
+<input type="hidden" name="form-name" value="vocaldex-intake">
+<p style="display:none;"><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
+
+<div class="stage">
+
+  <!-- STEP 1 -->
+  <div class="step-panel active" data-step="1">
+    <div class="step-eyebrow">You're in</div>
+    <h1 class="step-title">Welcome to the <em>network.</em></h1>
+    <p class="step-sub">Your Founding Partner membership is confirmed. This takes about four minutes and sets up your provider profile correctly the first time.</p>
+
+    <div class="field">
+      <label>Full name</label>
+      <input type="text" id="fullName" name="fullName" placeholder="Your name">
+    </div>
+    <div class="field">
+      <label>Practice or studio name</label>
+      <input type="text" id="practiceName" name="practiceName" placeholder="If applicable">
+    </div>
+    <div class="field">
+      <label>Your role</label>
+      <div class="choice-grid" id="roleGroup">
+        <div class="choice-card" data-value="Vocal Coach">Vocal Coach</div>
+        <div class="choice-card" data-value="Voice Teacher">Voice Teacher</div>
+        <div class="choice-card" data-value="Speech-Language Pathologist">Speech-Language Pathologist</div>
+        <div class="choice-card" data-value="Other">Other</div>
+      </div>
+      <input type="hidden" id="role" name="role">
+    </div>
+    <div class="field">
+      <label>Where do you practice?</label>
+      <select id="practiceLocation" name="practiceLocation">
+        <option value="" disabled selected>Select one</option>
+        <option>In-person only</option>
+        <option>Online only</option>
+        <option>Hybrid, in-person and online</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Years practicing professionally</label>
+      <select id="yearsPracticing" name="yearsPracticing">
+        <option value="" disabled selected>Select one</option>
+        <option>Less than 2 years</option>
+        <option>2 to 5 years</option>
+        <option>5 to 10 years</option>
+        <option>10+ years</option>
+      </select>
+    </div>
+
+    <div class="step-nav">
+      <span></span>
+      <button class="btn btn-primary" onclick="goTo(2)">Continue</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-panel" data-step="2">
+    <div class="step-eyebrow">Your practice</div>
+    <h1 class="step-title">Who you <em>serve.</em></h1>
+    <p class="step-sub">This shapes which CareFlow frameworks and referral routing make sense for you.</p>
+
+    <div class="field">
+      <label>Who do you primarily work with?</label>
+      <div class="choice-grid">
+        <div class="choice-card multi" data-group="clientBase" data-value="Beginners">Beginners</div>
+        <div class="choice-card multi" data-group="clientBase" data-value="Semi-professional">Semi-professional</div>
+        <div class="choice-card multi" data-group="clientBase" data-value="Working professionals">Working professionals</div>
+        <div class="choice-card multi" data-group="clientBase" data-value="Post-surgical or injury recovery">Post-surgical / injury recovery</div>
+        <div class="choice-card multi" data-group="clientBase" data-value="Performers">Performers</div>
+        <div class="choice-card multi" data-group="clientBase" data-value="Other">Other</div>
+      </div>
+      <input type="hidden" id="clientBase" name="clientBase">
+      <p class="hint">Select all that apply</p>
+    </div>
+
+    <div class="field">
+      <label>Most common issues your clients bring to you</label>
+      <textarea id="commonIssues" name="commonIssues" placeholder="A few words is fine"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Any specializations?</label>
+      <div class="choice-grid">
+        <div class="choice-card multi" data-group="specialization" data-value="Belting">Belting</div>
+        <div class="choice-card multi" data-group="specialization" data-value="Classical">Classical</div>
+        <div class="choice-card multi" data-group="specialization" data-value="Contemporary commercial">Contemporary commercial</div>
+        <div class="choice-card multi" data-group="specialization" data-value="Speaking voice">Speaking voice</div>
+        <div class="choice-card multi" data-group="specialization" data-value="Vocal injury or rehab">Vocal injury / rehab</div>
+        <div class="choice-card multi" data-group="specialization" data-value="Pediatric">Pediatric</div>
+      </div>
+      <input type="hidden" id="specialization" name="specialization">
+      <p class="hint">Select all that apply, or leave blank</p>
+    </div>
+
+    <div class="field">
+      <label>Payment model you currently accept</label>
+      <select id="paymentModel" name="paymentModel">
+        <option value="" disabled selected>Select one</option>
+        <option>Self-pay only</option>
+        <option>Insurance only</option>
+        <option>Both self-pay and insurance</option>
+        <option>Not applicable</option>
+      </select>
+    </div>
+
+    <div class="step-nav">
+      <button class="btn btn-ghost" onclick="goTo(1)">Back</button>
+      <button class="btn btn-primary" onclick="goTo(3)">Continue</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-panel" data-step="3">
+    <div class="step-eyebrow">Your pipeline</div>
+    <h1 class="step-title">Where it <em>breaks.</em></h1>
+    <p class="step-sub">This is the part that actually determines how Vocaldex helps you. Be honest, it's the most useful thing you'll tell us.</p>
+
+    <div class="field">
+      <label>Your current intake process, when a new client reaches out</label>
+      <div class="choice-row" id="intakeGroup">
+        <div class="choice-card" data-value="Structured">Structured</div>
+        <div class="choice-card" data-value="Informal">Informal</div>
+        <div class="choice-card" data-value="Varies">Varies</div>
+      </div>
+      <input type="hidden" id="intakeProcess" name="intakeProcess">
+    </div>
+
+    <div class="field">
+      <label>Where does your pipeline break down most?</label>
+      <div class="choice-row" id="breakdownGroup">
+        <div class="choice-card" data-value="Getting leads">Getting leads</div>
+        <div class="choice-card" data-value="Converting inquiries">Converting inquiries</div>
+        <div class="choice-card" data-value="Retention after initial sessions">Retention after initial sessions</div>
+      </div>
+      <input type="hidden" id="pipelineBreakdown" name="pipelineBreakdown">
+    </div>
+
+    <div class="field">
+      <label>Have you lost clients at the end of a package you wish you'd retained?</label>
+      <div class="choice-row" id="retentionGroup">
+        <div class="choice-card" data-value="Yes, often">Yes, often</div>
+        <div class="choice-card" data-value="Sometimes">Sometimes</div>
+        <div class="choice-card" data-value="Rarely">Rarely</div>
+      </div>
+      <input type="hidden" id="retentionLoss" name="retentionLoss">
+    </div>
+
+    <div class="field">
+      <label>What does follow-up look like when someone inquires and goes quiet?</label>
+      <textarea id="followUpProcess" name="followUpProcess" placeholder="A sentence or two"></textarea>
+    </div>
+
+    <div class="step-nav">
+      <button class="btn btn-ghost" onclick="goTo(2)">Back</button>
+      <button class="btn btn-primary" onclick="goTo(4)">Continue</button>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-panel" data-step="4">
+    <div class="step-eyebrow">Last step</div>
+    <h1 class="step-title">What you're <em>building toward.</em></h1>
+    <p class="step-sub">Confirm the details below and your provider profile goes into setup.</p>
+
+    <div class="field">
+      <label>The one thing you most want Vocaldex to solve for your practice</label>
+      <textarea id="mainGoal" name="mainGoal" placeholder="Your answer"></textarea>
+    </div>
+
+    <div class="field">
+      <label>What does success look like for you in the next 6 months?</label>
+      <textarea id="sixMonthGoal" name="sixMonthGoal" placeholder="Your answer"></textarea>
+    </div>
+
+    <div class="field">
+      <label>How did you hear about Vocaldex?</label>
+      <select id="hearAbout" name="hearAbout">
+        <option value="" disabled selected>Select one</option>
+        <option>Social media</option>
+        <option>A colleague or peer</option>
+        <option>Community or forum</option>
+        <option>Direct outreach from Vocaldex</option>
+        <option>Search / Google</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Anything else you'd like us to know? (optional)</label>
+      <textarea id="anythingElse" name="anythingElse" placeholder="Optional"></textarea>
+    </div>
+
+    <div class="agree-row" onclick="toggleAgree(this)">
+      <div class="checkbox"></div>
+      <p>I agree to Vocaldex's <a href="#" onclick="event.stopPropagation()">Terms of Service</a> and <a href="#" onclick="event.stopPropagation()">Provider Agreement</a>.</p>
+    </div>
+
+    <div class="step-nav">
+      <button class="btn btn-ghost" onclick="goTo(3)">Back</button>
+      <button class="btn btn-primary" id="submitBtn" onclick="submitIntake(event)" disabled>Complete setup</button>
+    </div>
+  </div>
+
+</div>
+</form>
+
+<!-- SUCCESS SCREEN -->
+<div class="success-panel" id="successPanel">
+  <div class="success-mark">✦</div>
+  <h2 class="success-title">You're officially<br>a <em>Founding Partner.</em></h2>
+  <p class="success-body">Your profile is being set up now. Here's exactly what happens next, no waiting on a review.</p>
+
+  <div class="next-steps">
+    <div class="next-item">
+      <div class="next-num">01</div>
+      <div class="next-text"><strong>Right now</strong> — a confirmation email is on its way with your Founding Partner welcome and a link into the Provider Community.</div>
+    </div>
+    <div class="next-item">
+      <div class="next-num">02</div>
+      <div class="next-text"><strong>Within 24 hours</strong> — your Vocaldex Lite Core access unlocks: FORGE, INTAKE, FLOW, and ANCHOR, delivered to the email you signed up with.</div>
+    </div>
+    <div class="next-item">
+      <div class="next-num">03</div>
+      <div class="next-text"><strong>This week</strong> — a short orientation sequence walks you through CareFlow and how to set up your provider profile for visibility in the network.</div>
+    </div>
+  </div>
+
+  <p class="success-body" style="font-size:14px; color: rgba(255,255,255,0.5);">Questions before then? Reply to any Vocaldex email and it reaches a real person.</p>
+</div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 4;
+const selections = { role: null, clientBase: [], specialization: [], intake: null, breakdown: null, retention: null };
+let agreed = false;
+
+function buildRail() {
+  const rail = document.getElementById('progressRail');
+  rail.innerHTML = '';
+  for (let i = 1; i <= totalSteps; i++) {
+    const seg = document.createElement('div');
+    seg.className = 'rail-seg';
+    seg.id = 'seg' + i;
+    rail.appendChild(seg);
+  }
+  updateRail();
+}
+function updateRail() {
+  for (let i = 1; i <= totalSteps; i++) {
+    const seg = document.getElementById('seg' + i);
+    seg.classList.remove('active', 'done');
+    if (i < currentStep) seg.classList.add('done');
+    if (i === currentStep) seg.classList.add('active');
+  }
+  const names = ['Identity & Practice', 'Who You Serve', 'Where It Breaks', 'Setup & Goals'];
+  document.getElementById('stepLabel').textContent = 'Step ' + currentStep + ' of ' + totalSteps;
+  document.getElementById('stepName').textContent = names[currentStep - 1];
+}
+
+function goTo(step) {
+  document.querySelector('.step-panel[data-step="' + currentStep + '"]').classList.remove('active');
+  currentStep = step;
+  document.querySelector('.step-panel[data-step="' + currentStep + '"]').classList.add('active');
+  updateRail();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Single-select choice cards inside a named group container — sync to a hidden input
+function wireSingleGroup(containerId, hiddenId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.querySelectorAll('.choice-card').forEach(card => {
+    card.addEventListener('click', () => {
+      container.querySelectorAll('.choice-card').forEach(s => s.classList.remove('selected'));
+      card.classList.add('selected');
+      document.getElementById(hiddenId).value = card.dataset.value;
+    });
+  });
+}
+wireSingleGroup('roleGroup', 'role');
+wireSingleGroup('intakeGroup', 'intakeProcess');
+wireSingleGroup('breakdownGroup', 'pipelineBreakdown');
+wireSingleGroup('retentionGroup', 'retentionLoss');
+
+// Multi-select choice cards (client base, specialization) — sync to a comma-joined hidden input
+document.querySelectorAll('.choice-card.multi').forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('selected');
+    const group = card.dataset.group;
+    const values = Array.from(document.querySelectorAll('.choice-card.multi[data-group="' + group + '"].selected')).map(c => c.dataset.value);
+    document.getElementById(group).value = values.join(', ');
+  });
+});
+
+function toggleAgree(row) {
+  agreed = !agreed;
+  row.querySelector('.checkbox').classList.toggle('checked', agreed);
+  document.getElementById('submitBtn').disabled = !agreed;
+}
+
+function encodeFormData(form) {
+  const data = new FormData(form);
+  return new URLSearchParams(data).toString();
+}
+
+function submitIntake(e) {
+  e.preventDefault();
+  const form = document.getElementById('intakeForm');
+
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: encodeFormData(form)
+  })
+  .then(() => {
+    document.querySelector('.progress-rail').style.display = 'none';
+    document.querySelector('.step-meta').style.display = 'none';
+    document.querySelector('.stage').style.display = 'none';
+    document.getElementById('successPanel').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  })
+  .catch(() => {
+    alert('Something went wrong submitting your setup. Please try again, or reach out directly if it keeps failing.');
+  });
+}
+
+buildRail();
+</script>
+
+</body>
+</html>
